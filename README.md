@@ -46,7 +46,13 @@ cargo run --locked -- ./fixtures/demo.jsonl --output json
 cat ./fixtures/demo.jsonl | cargo run --locked -- -
 ```
 
-No registry publication is needed. If you want the `repeat-receipt` command on your PATH, run `cargo install --locked --path .` from this source directory.
+Install both CLI commands from the tagged Git source with a single command (Rust 1.85+ and Cargo):
+
+```sh
+cargo install --locked --git https://github.com/gamail767yo-a11y/repeat-receipt.git --tag v0.2.0
+```
+
+No registry publication is needed. Alternatively, run `cargo install --locked --path .` from this source directory. After installation, `repeat-receipt --demo` runs the built-in synthetic example without a source checkout.
 
 ## Input format
 
