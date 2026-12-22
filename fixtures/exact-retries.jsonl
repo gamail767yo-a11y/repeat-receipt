@@ -1,0 +1,10 @@
+{"schema_version":1,"format":"loopreceipt"}
+{"kind":"tool_output","at_ms":0,"command":"synthetic-secret-failure-command","output":"still blocked","success":false}
+{"kind":"tool_output","at_ms":1000,"command":"synthetic-secret-failure-command","output":"still blocked","success":false}
+{"kind":"tool_output","at_ms":2000,"command":"synthetic-secret-failure-command","output":"still blocked","success":false}
+{"kind":"tool_output","at_ms":3000,"command":"synthetic-secret-failure-command","output":"still blocked","success":false}
+{"kind":"progress","at_ms":4000}
+{"kind":"tool_output","at_ms":5000,"command":"synthetic-secret-probe","output":"not ready","success":true}
+{"kind":"tool_output","at_ms":6000,"command":"synthetic-secret-probe","output":"not ready","success":true}
+{"kind":"tool_output","at_ms":7000,"command":"synthetic-secret-probe","output":"not ready","success":true}
+{"kind":"tool_output","at_ms":8000,"command":"synthetic-secret-probe","output":"not ready","success":true}

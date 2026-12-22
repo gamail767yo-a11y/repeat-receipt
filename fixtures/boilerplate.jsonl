@@ -1,0 +1,8 @@
+{"schema_version":1,"format":"loopreceipt"}
+{"at_ms":100,"kind":"tool_output","command":"fixture command A","output":"ok\nready\nidle","success":true}
+{"at_ms":200,"kind":"tool_output","command":"fixture command B","output":"ok\nready\nidle","success":true}
+{"at_ms":300,"kind":"tool_output","command":"fixture command C","output":"ok\nready\nidle","success":true}
+{"at_ms":400,"kind":"tool_output","command":"fixture command D","output":"ok\nready\nidle","success":true}
+{"at_ms":500,"kind":"tool_output","command":"fixture command E","output":"palette.primary = sample-azure-on-dark\npalette.primary = sample-azure-on-dark\npalette.primary = sample-azure-on-dark\npalette.primary = sample-azure-on-dark","success":true}
+{"at_ms":600,"kind":"tool_output","command":"fixture command F","output":"","success":true}
+{"at_ms":700,"kind":"tool_output","command":"fixture command G","output":"  \n\t\n","success":true}

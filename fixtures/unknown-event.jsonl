@@ -1,0 +1,4 @@
+{"schema_version":1,"format":"loopreceipt"}
+{"at_ms":1000,"kind":"tool_output","command":"cat sample/theme.ini","output":"palette.primary = sample-azure-on-dark\nlayout.gutter = sixteen-fictitious-units\ncard.outline = sample-bright-neutral-blue\nbadge.visible = true for example materials\n","success":true}
+{"at_ms":1100,"kind":"synthetic_future_event","ignored":"not evidence"}
+{"at_ms":1300,"kind":"tool_output","command":"rg --no-line-number 'palette|layout|card|badge' sample/theme.ini","output":"Synthetic next-readable-record record 1: ordered progress input.\nSynthetic next-readable-record record 2: ordered progress input.\nSynthetic next-readable-record record 3: ordered progress input.\nSynthetic next-readable-record record 4: ordered progress input.","success":true}

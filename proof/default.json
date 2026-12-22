@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "processed_events": 9,
+  "outputs_considered": 0,
+  "failed_outputs": 4,
+  "insufficient_outputs": 4,
+  "episodes": [],
+  "notes": {
+    "time_basis": "elapsed_ms_from_first_event",
+    "billing_inferred": false,
+    "explanation": "Only observed quota snapshots are shown. Repetition is a heuristic, not a billing estimate or causal attribution."
+  }
+}

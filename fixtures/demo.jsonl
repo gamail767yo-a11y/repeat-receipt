@@ -1,0 +1,10 @@
+{"schema_version":1,"format":"loopreceipt"}
+{"at_ms":100,"kind":"quota","used_percent":11}
+{"at_ms":1000,"kind":"tool_output","command":"cat sample/theme.ini","output":"palette.primary = sample-azure-on-dark\nlayout.gutter = sixteen-fictitious-units\ncard.outline = sample-bright-neutral-blue\nbadge.visible = true for example materials\n","success":true}
+{"at_ms":1800,"kind":"tool_output","command":"rg --no-line-number 'palette|layout|card|badge' sample/theme.ini","output":"palette.primary = sample-azure-on-dark\nlayout.gutter = sixteen-fictitious-units\ncard.outline = sample-bright-neutral-blue\nbadge.visible = true for example materials\n","success":true}
+{"at_ms":2600,"kind":"tool_output","command":"sed -n '1,4p' sample/theme.ini","output":"palette.primary = sample-azure-on-dark\nlayout.gutter = sixteen-fictitious-units\ncard.outline = sample-bright-neutral-blue\nbadge.visible = true for example materials\n","success":true}
+{"at_ms":3400,"kind":"tool_output","command":"head -n 4 sample/theme.ini","output":"palette.primary = sample-azure-on-dark\nlayout.gutter = sixteen-fictitious-units\ncard.outline = sample-bright-neutral-blue\nbadge.visible = true for example materials\n","success":true}
+{"at_ms":3800,"kind":"quota","used_percent":18}
+{"at_ms":4200,"kind":"tool_output","command":"awk 'NR <= 4' sample/theme.ini","output":"palette.primary = sample-azure-on-dark\nlayout.gutter = sixteen-fictitious-units\ncard.outline = sample-bright-neutral-blue\nbadge.visible = true for example materials\n","success":true}
+{"at_ms":4400,"kind":"progress"}
+{"at_ms":5000,"kind":"tool_output","command":"cat sample/notes.txt","output":"Synthetic after-edit record 1: ordered progress input.\nSynthetic after-edit record 2: ordered progress input.\nSynthetic after-edit record 3: ordered progress input.\nSynthetic after-edit record 4: ordered progress input.","success":true}

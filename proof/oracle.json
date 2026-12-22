@@ -1,0 +1,185 @@
+{
+  "scope": "Synthetic examples only; not competitor, precision, quota, or speed benchmarks.",
+  "exact_matches": 8,
+  "product_matches": 12,
+  "cases": [
+    {
+      "case": "same-command-duplicate",
+      "expected": 1,
+      "exact_command_baseline": 1,
+      "independent_overlap_reference": 1,
+      "repeat_receipt": 1,
+      "reference_intervals": [
+        [
+          0,
+          300,
+          3
+        ]
+      ],
+      "actual_intervals": [
+        [
+          0,
+          300,
+          3
+        ]
+      ]
+    },
+    {
+      "case": "different-commands-identical-output",
+      "expected": 1,
+      "exact_command_baseline": 0,
+      "independent_overlap_reference": 1,
+      "repeat_receipt": 1,
+      "reference_intervals": [
+        [
+          0,
+          300,
+          3
+        ]
+      ],
+      "actual_intervals": [
+        [
+          0,
+          300,
+          3
+        ]
+      ]
+    },
+    {
+      "case": "different-commands-overlap-three-of-four",
+      "expected": 1,
+      "exact_command_baseline": 0,
+      "independent_overlap_reference": 1,
+      "repeat_receipt": 1,
+      "reference_intervals": [
+        [
+          0,
+          300,
+          3
+        ]
+      ],
+      "actual_intervals": [
+        [
+          0,
+          300,
+          3
+        ]
+      ]
+    },
+    {
+      "case": "same-command-progressive-output",
+      "expected": 0,
+      "exact_command_baseline": 1,
+      "independent_overlap_reference": 0,
+      "repeat_receipt": 0,
+      "reference_intervals": [],
+      "actual_intervals": []
+    },
+    {
+      "case": "different-commands-overlap-two-of-four",
+      "expected": 0,
+      "exact_command_baseline": 0,
+      "independent_overlap_reference": 0,
+      "repeat_receipt": 0,
+      "reference_intervals": [],
+      "actual_intervals": []
+    },
+    {
+      "case": "short-boilerplate-ignored",
+      "expected": 0,
+      "exact_command_baseline": 0,
+      "independent_overlap_reference": 0,
+      "repeat_receipt": 0,
+      "reference_intervals": [],
+      "actual_intervals": []
+    },
+    {
+      "case": "failed-command-ignored",
+      "expected": 0,
+      "exact_command_baseline": 0,
+      "independent_overlap_reference": 0,
+      "repeat_receipt": 0,
+      "reference_intervals": [],
+      "actual_intervals": []
+    },
+    {
+      "case": "two-episodes-separated-by-progress",
+      "expected": 2,
+      "exact_command_baseline": 2,
+      "independent_overlap_reference": 2,
+      "repeat_receipt": 2,
+      "reference_intervals": [
+        [
+          0,
+          300,
+          3
+        ],
+        [
+          900,
+          1200,
+          3
+        ]
+      ],
+      "actual_intervals": [
+        [
+          0,
+          300,
+          3
+        ],
+        [
+          900,
+          1200,
+          3
+        ]
+      ]
+    },
+    {
+      "case": "no-episode-crossing-progress",
+      "expected": 0,
+      "exact_command_baseline": 0,
+      "independent_overlap_reference": 0,
+      "repeat_receipt": 0,
+      "reference_intervals": [],
+      "actual_intervals": []
+    },
+    {
+      "case": "exact-300000ms-window-boundary",
+      "expected": 1,
+      "exact_command_baseline": 0,
+      "independent_overlap_reference": 1,
+      "repeat_receipt": 1,
+      "reference_intervals": [
+        [
+          0,
+          300200,
+          3
+        ]
+      ],
+      "actual_intervals": [
+        [
+          0,
+          300200,
+          3
+        ]
+      ]
+    },
+    {
+      "case": "expired-history",
+      "expected": 0,
+      "exact_command_baseline": 0,
+      "independent_overlap_reference": 0,
+      "repeat_receipt": 0,
+      "reference_intervals": [],
+      "actual_intervals": []
+    },
+    {
+      "case": "history-has-max-twenty-results",
+      "expected": 0,
+      "exact_command_baseline": 0,
+      "independent_overlap_reference": 0,
+      "repeat_receipt": 0,
+      "reference_intervals": [],
+      "actual_intervals": []
+    }
+  ]
+}

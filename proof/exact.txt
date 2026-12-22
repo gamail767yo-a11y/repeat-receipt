@@ -1,0 +1,14 @@
+Repeated-output receipt (schema v1)
+Events processed: 9
+Outputs considered: 0
+Failed outputs: 4
+Insufficient outputs: 4
+Candidate episodes: 0
+No candidate episodes in the analyzed events.
+
+Only observed quota snapshots are shown. Repetition is a heuristic, not a billing estimate or causal attribution.
+
+Exact retry candidates (opt-in): 2
+  +0 ms to +3000 ms: 4 attempts; failed command
+  +5000 ms to +8000 ms: 4 attempts; sparse successful output
+Expected polling can also repeat. Empty results and live-adapter aliases are not checked for exact output equality.
