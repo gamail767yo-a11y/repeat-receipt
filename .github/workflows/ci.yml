@@ -23,3 +23,31 @@ jobs:
       - run: cargo +1.85.1 test --locked
       - run: cargo +1.85.1 run --locked -- --demo
       - run: cargo +1.85.1 run --locked -- --demo --output json
+      - name: Build and smoke-test release binaries
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo +1.85.1 build --release --locked --bins
+          install_dir="${RUNNER_TEMP}/repeat-receipt-bundle"
+          mkdir -p "$install_dir"
+          cp target/release/repeat-receipt target/release/repeat-receipt-codex-normalize LICENSE README.md "$install_dir/"
+          "$install_dir/repeat-receipt" fixtures/exact-retries.jsonl --output json > "${RUNNER_TEMP}/default.json"
+          "$install_dir/repeat-receipt" fixtures/exact-retries.jsonl --output json --exact-retries > "${RUNNER_TEMP}/exact.json"
+          python3 -c 'import json,sys; assert json.load(open(sys.argv[1])) == json.load(open(sys.argv[2]))' proof/default.json "${RUNNER_TEMP}/default.json"
+          python3 -c 'import json,sys; assert json.load(open(sys.argv[1])) == json.load(open(sys.argv[2]))' proof/exact.json "${RUNNER_TEMP}/exact.json"
+          "$install_dir/repeat-receipt-codex-normalize" --help
+          cd "$RUNNER_TEMP"
+          archive="repeat-receipt-$(uname -s)-$(uname -m).tar.gz"
+          tar -czf "$archive" repeat-receipt-bundle
+          shasum -a 256 "$archive" > "${archive}.sha256"
+      - name: Save tested binaries and checksums (not a registry release)
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: repeat-receipt-${{ matrix.os }}-${{ runner.arch }}
+          path: |
+            ${{ runner.temp }}/repeat-receipt-*.tar.gz
+            ${{ runner.temp }}/repeat-receipt-*.tar.gz.sha256
+          if-no-files-found: error
+          retention-days: 14
