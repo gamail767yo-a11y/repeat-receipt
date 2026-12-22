@@ -6,6 +6,26 @@ A coding agent can reissue commands under new IDs and keep seeing the same lines
 
 This is an offline diagnostic, not an agent controller, token meter, or billing calculator.
 
+## See the difference in one minute
+
+**Same capture, different diagnostic:** eight identical short/failure observations with a progress marker in between. The original long-output detector has no comparable results; the opt-in v0.2 exact-retry check exposes both candidate streaks without printing the source strings.
+
+| Before (default) | After (with `--exact-retries`) |
+| --- | --- |
+| 0 long-output candidate episodes | 0 long-output episodes **+ 2 exact retry candidates** |
+| 4 failed + 4 insufficient outputs | 4 consecutive failures; 4 consecutive sparse successes |
+
+```sh
+git clone https://github.com/gamail767yo-a11y/repeat-receipt.git
+cd repeat-receipt
+cargo run --locked -- fixtures/exact-retries.jsonl
+cargo run --locked -- fixtures/exact-retries.jsonl --exact-retries
+```
+
+This example is **synthetic**. Inspect the [input](fixtures/exact-retries.jsonl), [default JSON proof](proof/default.json), and [opt-in JSON proof](proof/exact.json). Both commands return 0: a candidate is a reason to investigate, not proof of wasted tokens, a broken agent, or a billing event. The CLI is local; the first Cargo build may download dependencies. No model or account is required.
+
+**Help improve it:** an [opt-in CI exit code](https://github.com/gamail767yo-a11y/repeat-receipt/issues/1) and an [offline producer example](https://github.com/gamail767yo-a11y/repeat-receipt/issues/2) are open. Please use dummy records, never raw logs.
+
 ## Try it
 
 From a source checkout or extracted archive with Rust and Cargo. Rustup selects the pinned checkout toolchain; CI also exercises the declared Rust 1.85 minimum.
