@@ -6,6 +6,11 @@ edition = "2021"
 rust-version = "1.85"
 license = "MIT"
 description = "A local, privacy-preserving receipt for repeated coding-agent tool outputs"
+repository = "https://github.com/gamail767yo-a11y/repeat-receipt"
+readme = "README.md"
+keywords = ["coding-agents", "cli", "diagnostics", "jsonl"]
+categories = ["command-line-utilities", "development-tools"]
+exclude = ["/.github"]
 
 [dependencies]
 serde = { version = "=1.0.219", features = ["derive"] }
