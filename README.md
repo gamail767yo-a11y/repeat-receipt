@@ -1,5 +1,7 @@
 # Repeat Receipt
 
+[**Try the no-install proof demo**](https://gamail767yo-a11y.github.io/repeat-receipt/) · [**Download v0.2.0**](https://github.com/gamail767yo-a11y/repeat-receipt/releases/tag/v0.2.0)
+
 **Find repeated tool output without publishing your tool output.**
 
 A coding agent can reissue commands under new IDs and keep seeing the same lines. Repeat Receipt reads one explicitly supplied diagnostic excerpt and produces a small receipt of possible loops: how many successful results repeated, how many commands were involved, and the minimum observed overlap. Its text and JSON reports leave out the originating commands and output.
