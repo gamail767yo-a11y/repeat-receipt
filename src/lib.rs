@@ -144,13 +144,30 @@ pub fn analyze(events: &[Event]) -> Report {
                     lines,
                     quota,
                 };
-                // max_by_key chooses the latest entry on ties. Thus independently ordered
-                // inputs produce stable evidence even though per-line sets are hashed.
-                let best = history
-                    .iter()
-                    .map(|prior| (prior.lines.intersection(&current.lines).count(), prior))
-                    .max_by_key(|(shared, _)| *shared)
-                    .filter(|(shared, _)| *shared * 4 >= current.lines.len() * 3);
+                // Newest wins ties. Stop comparing as soon as the remaining
+                // lines cannot beat this winner or the 75% minimum.
+                let n = current.lines.len();
+                let mut needed = n - n / 4;
+                let mut best = None;
+                'prior: for prior in history.iter().rev() {
+                    if prior.lines.len() < needed {
+                        continue;
+                    }
+                    let mut shared = n;
+                    for line in &current.lines {
+                        if !prior.lines.contains(line) {
+                            shared -= 1;
+                            if shared < needed {
+                                continue 'prior;
+                            }
+                        }
+                    }
+                    best = Some((shared, prior));
+                    if shared == n {
+                        break;
+                    }
+                    needed = shared + 1;
+                }
 
                 if let Some((shared, previous)) = best {
                     let candidate = run.get_or_insert_with(|| Candidate {
