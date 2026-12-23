@@ -10,6 +10,8 @@ A coding agent can reissue commands under new IDs and keep seeing the same lines
 
 This is an offline diagnostic, not an agent controller, token meter, or billing calculator.
 
+[Worked example: Nine events, two reasons to inspect a retry](docs/field-note.md)
+
 ## See the difference in one minute
 
 **Same capture, different diagnostic:** eight identical short/failure observations with a progress marker in between. The original long-output detector has no comparable results; the opt-in v0.2 exact-retry check exposes both candidate streaks without printing the source strings.
