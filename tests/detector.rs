@@ -338,3 +338,19 @@ fn quota_decreases_are_observed_without_making_a_billing_claim() {
     assert_eq!(r.episodes[0].quota_start_percent, Some(98.0));
     assert_eq!(r.episodes[0].quota_end_percent, Some(2.0));
 }
+
+#[test]
+fn newer_three_quarters_match_does_not_hide_an_older_perfect_match() {
+    let target = format!("{A}\n{C}");
+    let near = format!("{A}\n{D}\nA fifth independent line long enough to count");
+    let result = analyze(&[
+        event(0, "initial", &target),
+        event(100, "near", &near),
+        event(101, "retry", &target),
+        event(102, "retry", &target),
+        event(103, "retry", &target),
+    ]);
+    assert_eq!(result.episodes.len(), 1);
+    assert_eq!(result.episodes[0].start_ms, 0);
+    assert_eq!(result.episodes[0].min_shared_ratio, 1.0);
+}
