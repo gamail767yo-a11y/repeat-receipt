@@ -1,0 +1,60 @@
+name: Windows CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.85.1 --profile minimal
+      - run: cargo +1.85.1 test --locked
+      - run: cargo +1.85.1 run --locked -- --demo
+      - run: cargo +1.85.1 run --locked -- --demo --output json
+      - name: Build and verify native Windows x64 archive
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ('${{ runner.arch }}' -ne 'X64') { throw 'Expected native Windows x64 runner' }
+          cargo +1.85.1 build --release --locked --bins
+          if ($LASTEXITCODE -ne 0) { throw 'Release build failed' }
+          $stage = Join-Path $env:RUNNER_TEMP 'repeat-receipt-bundle'
+          $dist = Join-Path $env:RUNNER_TEMP 'repeat-receipt-windows-dist'
+          $extract = Join-Path $env:RUNNER_TEMP 'repeat-receipt-windows-extracted'
+          New-Item -ItemType Directory -Path $stage, $dist, $extract | Out-Null
+          Copy-Item -Path target/release/repeat-receipt.exe, target/release/repeat-receipt-codex-normalize.exe, LICENSE, README.md -Destination $stage
+          $archive = Join-Path $dist 'repeat-receipt-Windows-x86_64.zip'
+          Compress-Archive -LiteralPath $stage -DestinationPath $archive
+          Expand-Archive -LiteralPath $archive -DestinationPath $extract
+          $bin = Join-Path $extract 'repeat-receipt-bundle/repeat-receipt.exe'
+          $normalizer = Join-Path $extract 'repeat-receipt-bundle/repeat-receipt-codex-normalize.exe'
+          $meta = cargo +1.85.1 metadata --locked --no-deps --format-version 1 | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0) { throw 'Cargo metadata failed' }
+          $version = ($meta.packages | Where-Object { $_.name -eq 'repeat-receipt' }).version
+          $actual = & $bin --version
+          if ($LASTEXITCODE -ne 0 -or $actual -ne "repeat-receipt $version") { throw 'Packaged version mismatch' }
+          & $normalizer --help
+          if ($LASTEXITCODE -ne 0) { throw 'Packaged normalizer failed' }
+          # Compare the real stdout as UTF-8 with the committed fixture proofs,
+          # without PowerShell text-redirection encoding or newline conversion.
+          python -c "import json, subprocess, sys; b=sys.argv[1]; a=[b,'fixtures/exact-retries.jsonl','--output','json']; assert json.loads(subprocess.check_output(a)) == json.load(open('proof/default.json',encoding='utf-8')); assert json.loads(subprocess.check_output(a+['--exact-retries'])) == json.load(open('proof/exact.json',encoding='utf-8'))" $bin
+          if ($LASTEXITCODE -ne 0) { throw 'Packaged fixture evidence differs' }
+          $digest = (Get-FileHash -Algorithm SHA256 -LiteralPath $archive).Hash.ToLowerInvariant()
+          "$digest  repeat-receipt-Windows-x86_64.zip" | Set-Content -Encoding ascii -LiteralPath "$archive.sha256"
+      - name: Save tested Windows archive and checksum
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: repeat-receipt-windows-X64
+          path: |
+            ${{ runner.temp }}/repeat-receipt-windows-dist/*.zip
+            ${{ runner.temp }}/repeat-receipt-windows-dist/*.sha256
+          if-no-files-found: error
+          retention-days: 14
