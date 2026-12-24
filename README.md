@@ -34,6 +34,15 @@ This example is **synthetic**. Inspect the [input](fixtures/exact-retries.jsonl)
 
 ## Try it
 
+**Homebrew on macOS or Linux:** install from the [project tap](https://github.com/gamail767yo-a11y/homebrew-tap/blob/main/Formula/repeat-receipt.rb), then run the included synthetic capture. No checkout or private log is needed.
+
+```sh
+brew install gamail767yo-a11y/tap/repeat-receipt
+repeat-receipt --demo --output json
+```
+
+The formula builds from tagged source. The JSON receipt includes a positive `processed_events` count.
+
 From a source checkout or extracted archive with Rust and Cargo. Rustup selects the pinned checkout toolchain; CI also exercises the declared Rust 1.85 minimum.
 
 ```sh
