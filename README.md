@@ -30,7 +30,7 @@ cargo run --locked -- fixtures/exact-retries.jsonl --exact-retries
 
 This example is **synthetic**. Inspect the [input](fixtures/exact-retries.jsonl), [default JSON proof](proof/default.json), and [opt-in JSON proof](proof/exact.json). Both commands return 0: a candidate is a reason to investigate, not proof of wasted tokens, a broken agent, or a billing event. The CLI is local; the first Cargo build may download dependencies. No model or account is required.
 
-**Help improve it:** an [opt-in CI exit code](https://github.com/gamail767yo-a11y/repeat-receipt/issues/1) and an [offline producer example](https://github.com/gamail767yo-a11y/repeat-receipt/issues/2) are open. Please use dummy records, never raw logs.
+**Help improve it:** an [offline producer example](https://github.com/gamail767yo-a11y/repeat-receipt/issues/2) is open. Please use dummy records, never raw logs.
 
 ## Try it
 
@@ -41,7 +41,7 @@ cargo run --locked -- --demo
 cargo run --locked -- --demo --output json
 ```
 
-The built-in sample is synthetic, includes repeats and an explicit progress marker, and makes no API calls. A successful analysis returns **0** even when it finds a candidate loop. Invalid input returns **2**; do not interpret an error or missing report as no loop.
+The built-in sample is synthetic, includes repeats and an explicit progress marker, and makes no API calls. By default, a successful analysis returns **0** even when it finds a candidate loop. Invalid input returns **2**; do not interpret an error or missing report as no loop.
 
 ```sh
 cargo run --locked -- ./fixtures/demo.jsonl --output json
@@ -55,6 +55,30 @@ cargo install --locked --git https://github.com/gamail767yo-a11y/repeat-receipt.
 ```
 
 No registry publication is needed. Alternatively, run `cargo install --locked --path .` from this source directory. After installation, `repeat-receipt --demo` runs the built-in synthetic example without a source checkout.
+
+## Optional CI gate (development checkout only)
+
+For a capture you deliberately selected, add `--fail-on-candidates` to
+make a nonempty report of candidate episodes return **1**. If you also
+enable `--exact-retries`, a nonempty exact retry streak report also fails
+the gate. Without the opt-in, both modes retain their default success
+status when analysis completes. Exit **2** means invalid input or report
+failure; exit **0** means no requested gate failed, not proof that an
+agent was efficient.
+
+```sh
+cargo build --locked
+target/debug/repeat-receipt fixtures/exact-retries.jsonl --exact-retries \
+  --fail-on-candidates --output json > receipt.json
+```
+
+The included synthetic example exits 1 and writes the same complete JSON
+receipt as the ungated command. The corresponding text report is likewise
+unchanged. Inspect the receipt before drawing conclusions: repeated polls
+can be expected work, and candidate findings do not establish a billing
+event, wasted effort or a broken agent. The gate does not stop or control
+an active agent. This flag is not in the published v0.2.1 release; use the
+development checkout to try it.
 
 ## Input format
 
