@@ -16,3 +16,7 @@ The three explicit boundaries in `progress-boundaries.jsonl` represent a known c
 | `progress-boundaries.jsonl` | Explicit progress markers split separate read stretches. |
 | `unknown-event.jsonl` | A syntactically valid event with an unsupported kind must be rejected. |
 | `malformed-event.jsonl` | A physically invalid JSON row must not produce a partial verdict. |
+
+## Offline producer reference
+
+[The synthetic v1 producer example](../docs/producer-example.md) converts `producer-example.jsonl` to the deliberately separate hand-specified `producer-example-normalized.jsonl`. Both are dummy data. The intermediate normalized trace contains raw caller-supplied strings; keep actual traces private.

@@ -1,0 +1,11 @@
+{"schema_version":1,"format":"synthetic-tool-capture"}
+{"type":"result","relative_ms":0,"label":"read-a","text":"Synthetic dependency checksum alpha\nSynthetic dependency checksum bravo\nSynthetic dependency checksum charlie","success":true}
+{"type":"result","relative_ms":100,"label":"read-b","text":"Synthetic dependency checksum alpha\nSynthetic dependency checksum bravo\nSynthetic dependency checksum charlie","success":true}
+{"type":"result","relative_ms":200,"label":"read-c","text":"Synthetic dependency checksum alpha\nSynthetic dependency checksum bravo\nSynthetic dependency checksum charlie","success":true}
+{"type":"result","relative_ms":300,"label":"read-d","text":"Synthetic dependency checksum alpha\nSynthetic dependency checksum bravo\nSynthetic dependency checksum charlie","success":true}
+{"type":"progress","relative_ms":350}
+{"type":"result","relative_ms":400,"label":"poll","text":"pending","success":true}
+{"type":"result","relative_ms":500,"label":"poll","text":"pending","success":true}
+{"type":"progress","relative_ms":550}
+{"type":"result","relative_ms":600,"label":"poll","text":"pending","success":true}
+{"type":"result","relative_ms":700,"label":"poll","text":"pending","success":true}
