@@ -30,7 +30,7 @@ cargo run --locked -- fixtures/exact-retries.jsonl --exact-retries
 
 This example is **synthetic**. Inspect the [input](fixtures/exact-retries.jsonl), [default JSON proof](proof/default.json), and [opt-in JSON proof](proof/exact.json). Both commands return 0: a candidate is a reason to investigate, not proof of wasted tokens, a broken agent, or a billing event. The CLI is local; the first Cargo build may download dependencies. No model or account is required.
 
-**Help improve it:** an [offline producer example](https://github.com/gamail767yo-a11y/repeat-receipt/issues/2) is open. Please use dummy records, never raw logs.
+For saved non-Codex output, see the [checked offline producer example](docs/producer-example.md) in this development checkout. It uses a synthetic schema, not a native provider integration. Please use dummy records, never raw logs.
 
 ## Try it
 
