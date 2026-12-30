@@ -11,12 +11,13 @@ const HELP: &str = concat!(
     "repeat-receipt ",
     env!("CARGO_PKG_VERSION"),
     "\n\
-Usage: repeat-receipt <TRACE.jsonl|-> [--output text|json] [--exact-retries]\n\
-       repeat-receipt --demo [--output text|json] [--exact-retries]\n\
+Usage: repeat-receipt <TRACE.jsonl|-> [--output text|json] [--exact-retries] [--fail-on-candidates]\n\
+       repeat-receipt --demo [--output text|json] [--exact-retries] [--fail-on-candidates]\n\
 Input must be a version-1 normalized trace; - reads standard input.\n\
 Exact retries are opt-in candidates from caller-supplied nonempty tool output.\n\
-No log discovery or automatic reads. Findings do not change the exit status.\n\
-Exit 0: analysis completed; 2: invalid input or another failure.\n"
+No log discovery or automatic reads. Findings do not change exit status by default.\n\
+--fail-on-candidates: exit 1 if findings exist in selected detection modes.\n\
+Exit 0: analysis completed; 1: requested gate failed; 2: invalid input or another failure.\n"
 );
 
 #[derive(Clone, Copy, PartialEq)]
@@ -29,6 +30,7 @@ struct Request {
     input: OsString,
     output: Output,
     exact: bool,
+    fail_on_candidates: bool,
 }
 
 fn parse_cli(args: impl IntoIterator<Item = OsString>) -> Result<Request, &'static str> {
@@ -42,6 +44,7 @@ fn parse_cli(args: impl IntoIterator<Item = OsString>) -> Result<Request, &'stat
     }
     let mut output = None;
     let mut exact = false;
+    let mut fail_on_candidates = false;
     while let Some(option) = args.next() {
         match option.to_str() {
             Some("--output") if output.is_none() => {
@@ -52,6 +55,7 @@ fn parse_cli(args: impl IntoIterator<Item = OsString>) -> Result<Request, &'stat
                 })
             }
             Some("--exact-retries") if !exact => exact = true,
+            Some("--fail-on-candidates") if !fail_on_candidates => fail_on_candidates = true,
             _ => return Err("unexpected or repeated option; use --help"),
         }
     }
@@ -59,22 +63,23 @@ fn parse_cli(args: impl IntoIterator<Item = OsString>) -> Result<Request, &'stat
         input,
         output: output.unwrap_or(Output::Text),
         exact,
+        fail_on_candidates,
     })
 }
 
-fn run(args: Vec<OsString>) -> Result<(), String> {
+fn run(args: Vec<OsString>) -> Result<bool, String> {
     if args.len() == 1 {
         match args[0].to_str() {
             Some("--help" | "-h") => print!("{HELP}"),
             Some("--version" | "-V") => println!("repeat-receipt {}", env!("CARGO_PKG_VERSION")),
             _ => return run_analysis(parse_cli(args)?),
         }
-        return Ok(());
+        return Ok(false);
     }
     run_analysis(parse_cli(args)?)
 }
 
-fn run_analysis(request: Request) -> Result<(), String> {
+fn run_analysis(request: Request) -> Result<bool, String> {
     let events = match request.input.to_str() {
         Some("--demo") => parse::parse(Cursor::new(include_bytes!("../fixtures/demo.jsonl"))),
         Some("-") => parse::parse(io::stdin().lock()),
@@ -99,6 +104,8 @@ fn run_analysis(request: Request) -> Result<(), String> {
 
     let result = analyze(&events);
     let streaks = request.exact.then(|| exact_retries(&events));
+    let gate_failed = request.fail_on_candidates
+        && (!result.episodes.is_empty() || streaks.as_ref().is_some_and(|s| !s.is_empty()));
     let body = match request.output {
         Output::Text => streaks.as_deref().map_or_else(
             || report::text(&result),
@@ -107,17 +114,27 @@ fn run_analysis(request: Request) -> Result<(), String> {
         Output::Json => report::json_with_retries(&result, streaks.as_deref())
             .map_err(|_| "could not serialize the numeric report")?,
     };
-    let output = io::stdout().lock().write_all(body.as_bytes());
+    let mut stdout = io::stdout().lock();
+    let output = stdout.write_all(body.as_bytes()).and_then(|()| {
+        if request.fail_on_candidates {
+            stdout.flush()
+        } else {
+            Ok(())
+        }
+    });
     match output {
-        Ok(()) => Ok(()),
-        Err(err) if err.kind() == io::ErrorKind::BrokenPipe => Ok(()),
+        Ok(()) => Ok(gate_failed),
+        Err(err) if err.kind() == io::ErrorKind::BrokenPipe && !request.fail_on_candidates => {
+            Ok(false)
+        }
         Err(_) => Err("cannot write the report".into()),
     }
 }
 
 fn main() -> ExitCode {
     match run(env::args_os().skip(1).collect()) {
-        Ok(()) => ExitCode::SUCCESS,
+        Ok(false) => ExitCode::SUCCESS,
+        Ok(true) => ExitCode::from(1),
         Err(error) => {
             eprintln!("repeat-receipt: {error}");
             ExitCode::from(2)
