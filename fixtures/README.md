@@ -20,3 +20,36 @@ The three explicit boundaries in `progress-boundaries.jsonl` represent a known c
 ## Offline producer reference
 
 [The synthetic v1 producer example](../docs/producer-example.md) converts `producer-example.jsonl` to the deliberately separate hand-specified `producer-example-normalized.jsonl`. Both are dummy data. The intermediate normalized trace contains raw caller-supplied strings; keep actual traces private.
+
+## One boundary, two detection lanes
+
+The paired fixtures [without progress](progress-pair-unsplit.jsonl) and
+[with progress](progress-pair-split.jsonl) contain the same four substantive
+results and four identical short successful polls. The second fixture adds
+exactly one caller-observed progress event between the second and third polls.
+
+From a development checkout:
+
+```sh
+cargo run --locked -- fixtures/progress-pair-unsplit.jsonl --output json
+cargo run --locked -- fixtures/progress-pair-split.jsonl --output json
+cargo run --locked -- fixtures/progress-pair-unsplit.jsonl --output json --exact-retries
+cargo run --locked -- fixtures/progress-pair-split.jsonl --output json --exact-retries
+```
+
+| Expected synthetic evidence | Without boundary | With boundary |
+| --- | ---: | ---: |
+| Default substantive candidate episodes | 1 | 0 |
+| Additional opt-in exact retry streaks | 1 | 0 |
+
+Each excerpt contains four comparable successful results and four insufficient
+short results. The unsplit exact streak has four attempts; its substantive
+episode has three repeats. Both ordinary CLI modes exit 0. The optional
+`--fail-on-candidates` development flag returns 1 for the unsplit fixture and
+0 for the split fixture, with unchanged receipt content.
+
+The marker represents an actual milestone observed by the caller, not an
+arbitrary command or assertion of progress. A candidate episode is not proof
+of wasted work, billing, or hidden reasoning, and a clean report is not proof
+of efficiency. These fixtures contain invented data only. The regression test
+checks both CLI modes, the gate, and that the fixture files differ by one event.
