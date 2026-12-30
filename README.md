@@ -32,6 +32,38 @@ This example is **synthetic**. Inspect the [input](fixtures/exact-retries.jsonl)
 
 For saved non-Codex output, see the [checked offline producer example](docs/producer-example.md) in this development checkout. It uses a synthetic schema, not a native provider integration. Please use dummy records, never raw logs.
 
+## Try the stable Linux binary without Cargo
+
+On Linux x86-64, download the [v0.2.0 archive](https://github.com/gamail767yo-a11y/repeat-receipt/releases/download/v0.2.0/repeat-receipt-Linux-x86_64.tar.gz)
+and [its SHA-256 file](https://github.com/gamail767yo-a11y/repeat-receipt/releases/download/v0.2.0/repeat-receipt-Linux-x86_64.tar.gz.sha256)
+into a new empty directory. From that directory, verify before extracting and
+running the bundled synthetic demonstration:
+
+```sh
+sha256sum -c repeat-receipt-Linux-x86_64.tar.gz.sha256 && \
+  tar --no-same-owner -xzf repeat-receipt-Linux-x86_64.tar.gz && \
+  ./repeat-receipt-bundle/repeat-receipt --version && \
+  ./repeat-receipt-bundle/repeat-receipt --demo --output json
+```
+
+Expect version `0.2.0`, exit 0, nine processed events and one candidate
+episode in the built-in dummy capture. No Cargo, browser, model or account
+is needed. Stop if verification fails. This release provides a verified
+Linux x86-64 binary, not a verified macOS or Windows binary.
+
+To reproduce the short-retry example above with the same binary, save the
+[pinned synthetic fixture](https://raw.githubusercontent.com/gamail767yo-a11y/repeat-receipt/v0.2.0/fixtures/exact-retries.jsonl)
+as `exact-retries.jsonl` in that directory. Run separately:
+
+```sh
+./repeat-receipt-bundle/repeat-receipt exact-retries.jsonl --output json
+./repeat-receipt-bundle/repeat-receipt exact-retries.jsonl --output json --exact-retries
+```
+
+Both return 0. The second receipt adds two exact retry candidates (one failed,
+one sparse successful streak), not a verdict that either was wasted work.
+No raw output or private log is needed.
+
 ## Try it
 
 From a source checkout or extracted archive with Rust and Cargo. Rustup selects the pinned checkout toolchain; CI also exercises the declared Rust 1.85 minimum.
@@ -77,8 +109,8 @@ receipt as the ungated command. The corresponding text report is likewise
 unchanged. Inspect the receipt before drawing conclusions: repeated polls
 can be expected work, and candidate findings do not establish a billing
 event, wasted effort or a broken agent. The gate does not stop or control
-an active agent. This flag is not in the published v0.2.1 release; use the
-development checkout to try it.
+an active agent. This flag is not in the published stable v0.2.0 release; use the current
+development checkout (unreleased version 0.2.1) to try it.
 
 ## Input format
 
