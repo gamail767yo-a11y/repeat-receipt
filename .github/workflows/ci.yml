@@ -23,6 +23,11 @@ jobs:
       - run: cargo +1.85.1 test --locked
       - run: cargo +1.85.1 run --locked -- --demo
       - run: cargo +1.85.1 run --locked -- --demo --output json
+      - name: Verify the offline synthetic producer example
+        if: runner.os == 'Linux'
+        run: |
+          cargo +1.85.1 build --locked --bin repeat-receipt
+          python3 -I scripts/test-producer-example.py target/debug/repeat-receipt
       - name: Build and smoke-test release binaries
         if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
         shell: bash

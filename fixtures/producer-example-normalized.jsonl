@@ -1,0 +1,11 @@
+{"schema_version":1,"format":"loopreceipt"}
+{"kind":"tool_output","at_ms":0,"command":"read-a","output":"Synthetic dependency checksum alpha\nSynthetic dependency checksum bravo\nSynthetic dependency checksum charlie","success":true}
+{"kind":"tool_output","at_ms":100,"command":"read-b","output":"Synthetic dependency checksum alpha\nSynthetic dependency checksum bravo\nSynthetic dependency checksum charlie","success":true}
+{"kind":"tool_output","at_ms":200,"command":"read-c","output":"Synthetic dependency checksum alpha\nSynthetic dependency checksum bravo\nSynthetic dependency checksum charlie","success":true}
+{"kind":"tool_output","at_ms":300,"command":"read-d","output":"Synthetic dependency checksum alpha\nSynthetic dependency checksum bravo\nSynthetic dependency checksum charlie","success":true}
+{"kind":"progress","at_ms":350}
+{"kind":"tool_output","at_ms":400,"command":"poll","output":"pending","success":true}
+{"kind":"tool_output","at_ms":500,"command":"poll","output":"pending","success":true}
+{"kind":"progress","at_ms":550}
+{"kind":"tool_output","at_ms":600,"command":"poll","output":"pending","success":true}
+{"kind":"tool_output","at_ms":700,"command":"poll","output":"pending","success":true}
