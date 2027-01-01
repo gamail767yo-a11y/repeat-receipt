@@ -1,0 +1,11 @@
+{"schema_version": 1, "format": "loopreceipt"}
+{"at_ms": 100, "kind": "tool_output", "command": "inspect-synthetic-note", "output": "synthetic revision label: 42", "success": true}
+{"at_ms": 200, "kind": "tool_output", "command": "inspect-synthetic-note", "output": "synthetic revision label: 42", "success": true}
+{"at_ms": 300, "kind": "tool_output", "command": "inspect-synthetic-note", "output": "synthetic revision label: 42", "success": true}
+{"at_ms": 400, "kind": "tool_output", "command": "inspect-synthetic-note", "output": "synthetic revision label: 42", "success": true}
+{"at_ms": 500, "kind": "tool_output", "command": "inspect-synthetic-note", "output": "synthetic revision label: 42", "success": true}
+{"at_ms": 600, "kind": "tool_output", "command": "inspect-synthetic-note", "output": "synthetic revision label: 42", "success": true}
+{"at_ms": 800, "kind": "progress"}
+{"at_ms": 1000, "kind": "tool_output", "command": "synthetic-poll", "output": "dummy waiting", "success": true}
+{"at_ms": 1100, "kind": "tool_output", "command": "synthetic-poll", "output": "dummy waiting", "success": true}
+{"at_ms": 1200, "kind": "tool_output", "command": "synthetic-poll", "output": "dummy waiting", "success": true}

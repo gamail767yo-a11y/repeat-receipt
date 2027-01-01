@@ -12,6 +12,7 @@ The three explicit boundaries in `progress-boundaries.jsonl` represent a known c
 | `repeated-read.jsonl` | Different read commands keep returning the same substantive text. |
 | `normal-progress.jsonl` | Several successful reads return different results, followed by visible progress. |
 | `boilerplate.jsonl` | Repeated short or empty output is not evidence of a loop. |
+| `short-successful-reads.jsonl` | Six identical short successful reads and three deliberate polls; see the [verified v0.2.0 field note](../docs/short-successful-reads.md). |
 | `failures.jsonl` | Identical output from failed commands must not be confused with repeated successful reads. |
 | `progress-boundaries.jsonl` | Explicit progress markers split separate read stretches. |
 | `unknown-event.jsonl` | A syntactically valid event with an unsupported kind must be rejected. |
